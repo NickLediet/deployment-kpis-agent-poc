@@ -1,3 +1,5 @@
+import logger from "../shared/logger";
+
 /** Base64-encoded image; API allows up to 5 images, 15 MB each. */
 export type CreateAgentPromptImageDto = string;
 
@@ -80,6 +82,19 @@ export type CreateAgentResponseDto = {
     run: CreateAgentResponseRunDto;
 };
 
+export type AgentStatusResponseDto = {
+    id: string,
+    status: string,
+    env: { type: string },
+    repos: readonly CreateAgentRepoDto[],
+    branchName?: string,
+    autoGenerateBranch?: boolean,
+    url: string,
+    createdAt: string,
+    updatedAt: string,
+    latestRunId: string,
+};
+
 export class CursorClient {
     private readonly apiKey: string;
     private readonly apiUrl: string;
@@ -88,11 +103,6 @@ export class CursorClient {
         this.apiKey = apiKey;
         this.apiUrl = apiUrl;
     }
-
-    // async getDeploymentHistory(repository: string): Promise<DeploymentHistory> {
-    //     const response = await fetch(`${this.apiUrl}/deployments/${repository}`);
-    //     return response.json();
-    // }
 
     async createAgent(request: CreateAgentDto): Promise<CreateAgentResponseDto> {
         try {
@@ -107,12 +117,25 @@ export class CursorClient {
             const data = await response.json();
             return data as CreateAgentResponseDto;
         } catch (error) {
-            console.error(error);
+            logger.error(`Failed to create agent: ${error}`);
             throw new Error(`Failed to create agent: ${error}`);
         }
+    }
+
+    async getAgent(agentId: string): Promise<AgentStatusResponseDto> {
+        try {
+            const response = await fetch(`${this.apiUrl}/v1/agents/${agentId}`);
+            const data = await response.json();
+            logger.debug(`Agent status response: ${JSON.stringify(data)}`);
+            return data as AgentStatusResponseDto;
+        } catch (error) {
+            logger.error(`Failed to get agent: ${error}`);
+            throw new Error(`Failed to get agent: ${error}`)
+        };
     }
 }
 
 export function createCursorClient(apiKey: string, apiUrl: string = 'https://api.cursor.com'): CursorClient {
+    logger.info(`Creating cursor client with`);
     return new CursorClient(apiKey, apiUrl);
 }

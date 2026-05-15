@@ -3,8 +3,8 @@ export const TEAM_MEMBERS: readonly string[] = [
 ];
 
 export const REPOSITORIES: readonly string[] = [
-    "NickLediet/deployment-kpis-agent-poc",
+    // "NickLediet/deployment-kpis-agent-poc",
     "NickLediet/byndr-insights",
-    "NickLediet/dotties",
-    "NickLediet/byndr-insights-ui"
+    // "NickLediet/dotties",
+    // "NickLediet/byndr-insights-ui"
 ];

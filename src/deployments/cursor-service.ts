@@ -1,5 +1,6 @@
+import { promiseHooks } from "v8";
 import logger from "../shared/logger";
-import { CursorClient, createCursorClient, type CreateAgentDto, type CreateAgentResponseDto } from "./cursor-client";
+import { CursorClient, createCursorClient, type AgentStatusResponseDto, type CreateAgentDto, type CreateAgentResponseDto } from "./cursor-client";
 
 
 export class CursorService {
@@ -13,6 +14,12 @@ export class CursorService {
         logger.info(`Creating agent for repository ${request.repos[0].url}`);
         logger.debug(`Request: ${JSON.stringify(request)}`);
         return this.client.createAgent(request);
+    }
+
+    
+    async getAgent(agentId: string): Promise<AgentStatusResponseDto> {
+        logger.info(`Getting agent status for agent ${agentId}`);
+        return this.client.getAgent(agentId);
     }
 }
 

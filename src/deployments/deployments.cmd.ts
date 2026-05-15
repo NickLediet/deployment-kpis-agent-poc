@@ -9,10 +9,12 @@ export function registerDeploymentsCmd(program: Command): Command {
     .description('Manage deployments')
     .action(async () => { 
         const cursorService = createCursorService(); // For Each of the repositories, get the deployment history for both this month and the previous month
-        for(const repo of REPOSITORIES) {
+        for await (const repo of REPOSITORIES) {
             const result = await cursorService.createAgent(getDeploymentInfoAgent(repo, Array.from(TEAM_MEMBERS)));
             logger.info(`Agent created for repository ${repo}`);
             logger.debug(`Result: ${JSON.stringify(result)}`);
+            const agent = await cursorService.getAgent(result.agent.id);
+            logger.debug(`Agent status: ${JSON.stringify(agent)}`);
         }
     });
 
