@@ -1,13 +1,45 @@
 {
   "name": "deployment-kpis-agent-poc",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Deployment KPIs agent CLI and library",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "deployment-kpis": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node scripts/bundle.mjs && tsc --emitDeclarationOnly",
+    "postbuild": "node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "dev": "node scripts/bundle.mjs && node ./dist/cli.js",
+    "dev:watch": "node scripts/bundle.mjs --watch",
+    "start": "node ./dist/cli.js",
+    "cli": "node ./dist/cli.js",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "packageManager": "pnpm@10.5.2"
+  "packageManager": "pnpm@10.5.2",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "commander": "^14.0.0",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.8.3"
+  }
 }
